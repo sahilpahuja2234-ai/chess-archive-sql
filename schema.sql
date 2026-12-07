@@ -57,11 +57,11 @@ CREATE TABLE "moves" (
 -- Indexes
 -- (players.username and games.site are already indexed by their UNIQUE constraints.)
 -- All games by a player, and the basis of "most recent game of a player"
--- CREATE INDEX "game_players_player_index" ON "game_players"("player_id");
--- -- Ordering games by date
--- CREATE INDEX "games_played_at_index" ON "games"("played_at");
--- -- Joining games to openings and per-opening analysis
--- CREATE INDEX "games_opening_index" ON "games"("opening_id");
+CREATE INDEX "game_players_player_index" ON "game_players"("player_id");
+-- Ordering games by date
+CREATE INDEX "games_played_at_index" ON "games"("played_at");
+-- Joining games to openings and per-opening analysis
+CREATE INDEX "games_opening_index" ON "games"("opening_id");
 
 -- Views
 -- One readable row per game, with both players, their ratings, and the opening
