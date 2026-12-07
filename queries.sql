@@ -113,3 +113,13 @@ WHERE "username" = 'updated_player'
       FROM "game_players"
       WHERE "game_players"."player_id" = "players"."player_id"
   );
+-- 14. to find people with more than 10 games
+SELECT
+    "players"."username",
+    COUNT(*) AS "game_count"
+FROM "players"
+JOIN "game_players"
+    ON "game_players"."player_id" = "players"."player_id"
+GROUP BY "players"."player_id", "players"."username"
+HAVING COUNT(*) > 10
+ORDER BY "game_count" DESC, "players"."username";

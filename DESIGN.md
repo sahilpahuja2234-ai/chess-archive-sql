@@ -139,13 +139,13 @@ Two views were created to make common queries simpler:
 - `game_details`, which joins games with the White and Black players and their ratings so that each game appears on one readable row.
 - `opening_stats`, which shows the number of games and the White, Black, and draw counts for each opening.
 
-Benchmark results on [N] games, measured with `EXPLAIN QUERY PLAN` and the SQLite `.timer` command:
+Benchmark results on [2,999,556] games, measured with `EXPLAIN QUERY PLAN` and the SQLite `.timer` command:
 
 | Query | Before index | After index | Index that helped |
 |---|---|---|---|
-| All games by one player | [X ms] | [Y ms] | `game_players(player_id)` |
-| Most recent game of a player | [X ms] | [Y ms] | `game_players(player_id)`, `games(played_at)` |
-| Win rate by opening | [X ms] | [Y ms] | `games(opening_id)` |
+| to find people with more than 10 games | [19.837 ms] | [8.907 ms] | `game_players(player_id)` |
+| Most recent game of a player | [2.737 ms] | [0.002 ms] | `game_players(player_id)`, `games(played_at)` |
+| Win rate by opening | [**Timed out** ] | [17.482 ms] | `games(opening_id)` |
 
 ## Limitations
 

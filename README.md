@@ -111,15 +111,15 @@ The full reasoning, including limitations, is in [DESIGN.md](DESIGN.md).
 
 ## Performance
 
-Measured on [N] games using `EXPLAIN QUERY PLAN` and the SQLite `.timer` command.
+Measured on [2,999,556] games using `EXPLAIN QUERY PLAN` and the SQLite `.timer` command.
 
 | Query | Before index | After index | Index |
 |---|---|---|---|
-| All games by one player | [X ms] | [Y ms] | `game_players(player_id)` |
-| Most recent game of a player | [X ms] | [Y ms] | `game_players(player_id)`, `games(played_at)` |
-| Win rate by opening | [X ms] | [Y ms] | `games(opening_id)` |
+| to find people with more than 10 games | [19.837 ms] | [8.907 ms] | `game_players(player_id)` |
+| Most recent game of a player | [2.737 ms] | [0.002 ms] | `game_players(player_id)`, `games(played_at)` |
+| Win rate by opening | [**Timed out**] | [17.482 ms] | `games(opening_id)` |
 
-Import time for [N] games: [X seconds].
+Import time for [2,999,556] games: [X seconds].
 
 ## Limitations and future work
 
