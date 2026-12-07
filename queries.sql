@@ -27,11 +27,12 @@ FROM "game_details"
 WHERE "game_id" = 1;
 
 -- 4. The most recent game played by a player.
-SELECT *
-FROM "game_details"
-WHERE "white_username" = 'some_username'
-   OR "black_username" = 'some_username'
-ORDER BY "played_at" DESC
+SELECT g.site, g.played_at
+FROM game_players gp
+JOIN games g   ON g.game_id = gp.game_id
+JOIN players p ON p.player_id = gp.player_id
+WHERE p.username = 'some_username'
+ORDER BY g.played_at DESC
 LIMIT 1;
 
 -- 5. The event type and time control for game 1.
